@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <title>Richmond AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">R</div>
+        <div class="brand-text">
+          <span class="brand-name">Richmond AI</span>
+          <span class="brand-sub" data-i18n="brandSubtitle">Asisten Kerja AI</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="nav-btn active" data-route="chat">
+          <span class="nav-icon" aria-hidden="true">💬</span>
+          <span data-i18n="navChat">Chat</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="translate">
+          <span class="nav-icon" aria-hidden="true">🌐</span>
+          <span data-i18n="navTranslate">Terjemahan</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="report">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span data-i18n="navReport">Laporan</span>
+        </button>
+        <button type="button" class="nav-btn" data-route="history">
+          <span class="nav-icon" aria-hidden="true">🕘</span>
+          <span data-i18n="navHistory">Riwayat</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="status-pill" id="backend-status-btn-desktop">
+          <span class="status-dot" id="status-dot-desktop"></span>
+          <span id="status-label-desktop">Mode Frontend</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-container">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-mark small" aria-hidden="true">R</div>
+            <span class="brand-name">Richmond AI</span>
+          </div>
+          <h1 class="page-title" id="page-title">Chat</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="status-pill mobile-only" id="backend-status-btn-mobile" title="Status Backend">
+            <span class="status-dot" id="status-dot-mobile"></span>
+            <span id="status-label-mobile">Frontend</span>
+          </button>
+          <select id="ui-lang-select" class="select-compact" aria-label="Interface Language">
+            <option value="id">ID</option>
+            <option value="zh-CN">中文</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="view-viewport" id="view-container" aria-live="polite"></main>
+
+      <nav class="bottom-nav" aria-label="Mobile Navigation">
+        <button type="button" class="bottom-nav-btn active" data-route="chat">
+          <span class="nav-icon" aria-hidden="true">💬</span>
+          <span data-i18n="navChat">Chat</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-route="translate">
+          <span class="nav-icon" aria-hidden="true">🌐</span>
+          <span data-i18n="navTranslate">Terjemahan</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-route="report">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span data-i18n="navReport">Laporan</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" data-route="history">
+          <span class="nav-icon" aria-hidden="true">🕘</span>
+          <span data-i18n="navHistory">Riwayat</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="backend-modal" role="dialog" aria-modal="true" aria-labelledby="backend-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="backend-modal-title" data-i18n="backendModalTitle">Koneksi Backend AI</h2>
+        <button type="button" class="icon-btn" id="close-backend-modal" aria-label="Close">✕</button>
+      </div>
+      <p class="muted-text" data-i18n="backendModalDesc">API key tidak pernah disimpan di frontend. Masukkan URL proxy backend aman Anda saat siap.</p>
+      <label class="field-label" for="backend-url-input" data-i18n="backendUrlLabel">URL Dasar Backend</label>
+      <input type="url" id="backend-url-input" class="text-input" placeholder="https://api.domain-anda.com/api/ai" />
+      <p class="hint-text" id="backend-test-result"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="clear-backend-url" data-i18n="resetFrontendMode">Pakai Mode Frontend</button>
+        <button type="button" class="btn btn-primary" id="save-backend-url" data-i18n="save">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <div class="modal-header"><h2 id="confirm-title">Richmond AI</h2></div>
+      <p class="muted-text" id="confirm-message" style="margin:0;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn" data-i18n="cancel">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn" data-i18n="delete">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="status"></div>
+
+  <script defer src="services.js"></script>
+  <script defer src="lang.js"></script>
+  <script defer src="views-chat.js"></script>
+  <script defer src="views-report.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
